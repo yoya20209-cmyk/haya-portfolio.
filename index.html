@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Haya Tarek | Portfolio</title>
+<meta name="claude:search" content="Personal portfolio of Haya Tarek, a computer and information technology student at Innovation University and IEEE WEB member who is learning C++. A dark midnight-blue page with an animated sensor-ping hero, skills, and project write-ups including DriveGuard, a smart vehicle safety system. Similar to a student portfolio.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Haya Tarek, computer and information technology student at Innovation University.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d1829;--bg2:#13223a;--line:#27395a;--text:#e6edf7;--muted:#93a6c4;--accent:#ffb454;
+  --head:"Bricolage Grotesque","Trebuchet MS",sans-serif;--body:"Hanken Grotesk","Segoe UI",Arial,sans-serif;
+  color-scheme:dark;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:20}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:19;background:rgba(13,24,41,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.logo{font:700 18px var(--head);text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
+nav a{font-size:15px;color:var(--muted);text-decoration:none;padding:6px 0;white-space:nowrap}
+nav a:hover{color:var(--text)}
+
+.hero{padding:72px 0 56px;border-bottom:1px solid var(--line);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center}
+h1{font:800 clamp(44px,8vw,92px)/.98 var(--head);letter-spacing:-.03em;margin:0 0 20px}
+.role{font:500 clamp(19px,2.4vw,24px)/1.4 var(--head);color:var(--text);margin:0 0 12px;max-width:26ch}
+.sub{color:var(--muted);margin:0 0 28px;max-width:46ch}
+.quote{color:var(--muted);font-style:italic;border-left:2px solid var(--accent);padding-left:14px;margin:0 0 32px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:1px solid var(--line);transition:background .2s,border-color .2s}
+.btn.main{background:var(--accent);color:#1b1305;border-color:var(--accent)}
+.btn.main:hover{background:#ffc47a}
+.btn:not(.main):hover{border-color:var(--text)}
+.radar{width:100%;height:auto;max-width:420px;justify-self:end}
+.radar .guide{fill:none;stroke:var(--line);stroke-width:1}
+.radar .ring{fill:none;stroke:var(--accent);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:ping 5s linear infinite}
+.radar .hit{fill:var(--accent);opacity:.25;animation:flash 5s linear infinite}
+.radar .src{fill:var(--accent)}
+@keyframes ping{0%{transform:scale(.02);opacity:1}100%{transform:scale(1);opacity:0}}
+@keyframes flash{0%{opacity:1}14%{opacity:.25}100%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.radar .ring,.radar .hit{animation:none}.radar .ring{opacity:.35;transform:scale(.6)}}
+
+section{padding:84px 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+.split{display:grid;grid-template-columns:220px 1fr;gap:40px}
+h2{font:700 clamp(28px,4vw,38px)/1.1 var(--head);letter-spacing:-.02em;margin:0}
+p{margin:0 0 16px;max-width:64ch}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:10px 28px;margin:28px 0 0;max-width:560px}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0;font-weight:500}
+
+.groups{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.group h3{font:700 19px var(--head);margin:0 0 6px}
+.group p{color:var(--muted);font-size:15px;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{font-size:14px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg2)}
+
+.role-card{border-left:2px solid var(--accent);padding-left:22px}
+.role-card h3{font:700 24px var(--head);margin:0 0 2px}
+.role-card .where{color:var(--muted);margin-bottom:14px}
+
+.proj{display:grid;grid-template-columns:.9fr 1.1fr;gap:32px;padding:32px 0;border-top:1px solid var(--line)}
+.proj:first-child{border-top:0;padding-top:0}
+.fig{aspect-ratio:4/3;border-radius:14px;background:
+  linear-gradient(var(--line) 1px,transparent 1px) 0 0/28px 28px,
+  linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/28px 28px,var(--bg2);
+  border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);font-size:14px;text-align:center;padding:16px;overflow:hidden}
+.fig img{width:100%;height:100%;object-fit:cover}
+.proj h3{font:700 clamp(22px,3vw,28px)/1.15 var(--head);margin:6px 0 4px}
+.kind{color:var(--accent);font-weight:600;font-size:15px}
+.status{display:inline-block;margin-left:8px;font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 8px}
+.proj .chips{margin:6px 0 18px}
+.myrole{display:inline-block;margin:0 0 14px;padding:6px 14px;border-radius:999px;background:var(--accent);color:#1b1305;font-weight:600;font-size:14px}
+.soon{display:inline-block;color:var(--muted);font-size:14px;border:1px dashed var(--line);border-radius:999px;padding:5px 14px}
+.plink{font-weight:600;text-decoration:underline;text-underline-offset:4px}
+
+.contact-grid{display:grid;grid-template-columns:1fr;gap:40px}
+.links{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.links span{display:block;color:var(--muted);font-size:14px}
+.links a{font-weight:600;font-size:18px;overflow-wrap:anywhere}
+form{display:grid;gap:14px}
+label{font-size:15px;color:var(--muted);display:grid;gap:6px}
+input,textarea{font:inherit;color:var(--text);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:11px 14px;width:100%}
+input:focus,textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+textarea{min-height:120px;resize:vertical}
+button.btn{cursor:pointer;font-family:inherit;justify-self:start}
+footer{padding:32px 0 48px;color:var(--muted);font-size:15px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+@media (max-width:820px){
+  .hero{padding-top:44px}
+  .hero .wrap,.split,.groups,.proj,.contact-grid{grid-template-columns:1fr}
+  .radar{max-width:300px;justify-self:start;order:-1}
+  .split{gap:22px}
+  section{padding:60px 0}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">Haya Tarek</a>
+    <nav aria-label="Main">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Haya Tarek</h1>
+      <p class="role">Computer and information technology student who tests, builds and learns by doing.</p>
+      <p class="sub">Innovation University, Faculty of Computer and Information Technology. IEEE WEB member, currently studying C++.</p>
+      <div class="btns">
+        <a class="btn main" href="#projects">See my projects</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <svg class="radar" viewBox="0 0 400 400" role="img" aria-label="Animated sensor ping that lights up nearby obstacles">
+      <circle class="guide" cx="200" cy="200" r="70"/>
+      <circle class="guide" cx="200" cy="200" r="130"/>
+      <circle class="guide" cx="200" cy="200" r="190"/>
+      <circle class="ring" cx="200" cy="200" r="190"/>
+      <rect class="hit" x="252" y="150" width="16" height="16" rx="3" style="animation-delay:1.55s"/>
+      <rect class="hit" x="86" y="238" width="16" height="16" rx="3" style="animation-delay:2.9s"/>
+      <rect class="hit" x="300" y="268" width="16" height="16" rx="3" style="animation-delay:4.2s"/>
+      <circle class="src" cx="200" cy="200" r="7"/>
+    </svg>
+  </div>
+</div>
+
+<section id="about"><div class="wrap split">
+  <h2>About</h2>
+  <div>
+    <p>I study computer and information technology at Innovation University and I am a member of IEEE WEB. I am learning C++ and I work on projects that connect software with sensors and hardware.</p>
+    <p>On DriveGuard, a smart vehicle safety system, my part was system validation and sensor testing.</p>
+    <dl class="facts">
+      <dt>Studying</dt><dd>Computer and Information Technology</dd>
+      <dt>University</dt><dd>Innovation University</dd>
+      <dt>Community</dt><dd>IEEE WEB member</dd>
+      <dt>Learning</dt><dd>C++</dd>
+    </dl>
+  </div>
+</div></section>
+
+<section id="skills"><div class="wrap split">
+  <h2>Skills</h2>
+  <div class="groups">
+    <div class="group"><h3>Programming</h3><p>What I am learning now.</p>
+      <ul class="chips"><li>C++</li></ul></div>
+    <div class="group"><h3>Hands-on work</h3><p>My part in DriveGuard.</p>
+      <ul class="chips"><li>System validation</li><li>Sensor testing</li></ul></div>
+    <div class="group"><h3>Community</h3><p>Where I learn with others.</p>
+      <ul class="chips"><li>IEEE WEB</li></ul></div>
+  </div>
+</div></section>
+
+<section id="projects"><div class="wrap split">
+  <h2>Projects</h2>
+  <div id="projectList"></div>
+</div></section>
+
+<section id="contact"><div class="wrap split">
+  <h2>Contact</h2>
+  <div class="contact-grid">
+    <ul class="links">
+      <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/haya-tarek-2b383a454" target="_blank" rel="noopener">Haya Tarek</a></li>
+      <li><span>GitHub</span><a href="https://github.com/yoya20209-cmyk" target="_blank" rel="noopener">github.com/yoya20209-cmyk</a></li>
+    </ul>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Haya Tarek</span><a href="#top">Back to top</a></div></footer>
+
+<script>
+/* Add a project here: title, kind, text, stack, and optionally role, link, image. */
+const projects=[
+ {title:"DriveGuard: smart vehicle safety system",kind:"Computer project",
+  role:"My role: system validation and sensor testing",
+  text:"An integrated driver-monitoring and cabin-safety system combining Arduino-based hardware with a Python desktop application. The project focuses on detecting driver drowsiness and distraction, identifying phone use, monitoring cabin conditions, and providing alerts.",
+  stack:["Arduino","C++","Python","OpenCV","YOLOv8"],
+  link:"https://github.com/mai451967-boop/DriveGuard-Smart-Vehicle"},
+ {title:"Smart home fire and gas leakage detection system",kind:"Physics project",
+  text:"A smart-home safety concept designed around a physical house model. It detects gas leakage, smoke, and fire, triggers local alerts, sends SMS notifications, and can activate a ventilation fan.",
+  stack:["Arduino Uno","MQ-2 sensor","Flame sensor","GSM SIM800L","Relay and fan"]},
+ {title:"Library management system",kind:"Programming project",
+  text:"A menu-driven C++ console application designed to organize basic library operations, such as displaying and searching for books, borrowing and returning books, and calculating late fees.",
+  stack:["C++","Console application","Control structures","Input validation"]}
+];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+document.getElementById("projectList").innerHTML=projects.map(p=>`
+<article class="proj">
+  <div class="fig">${p.image?`<img src="${esc(p.image)}" alt="${esc(p.title)}">`:"Photo or diagram of this project goes here"}</div>
+  <div>
+    <div class="kind">${esc(p.kind)}</div>
+    <h3>${esc(p.title)}</h3>
+    ${p.role?`<div class="myrole">${esc(p.role)}</div>`:""}
+    <p>${esc(p.text)}</p>
+    <ul class="chips">${p.stack.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+    ${p.link?`<a class="plink" href="${esc(p.link)}" target="_blank" rel="noopener">View project on GitHub</a>`:`<span class="soon">GitHub link coming soon</span>`}
+  </div>
+</article>`).join("");
+</script>
+</body>
+</html>
